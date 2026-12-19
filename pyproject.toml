@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kh"
+version = "0.1.0"
+description = "Kenyan house asking-price estimator"
+requires-python = ">=3.10"
+dependencies = [
+  "pandas", "numpy", "pyyaml", "sqlalchemy", "pymysql", "requests",
+  "beautifulsoup4", "python-dotenv", "scikit-learn", "xgboost",
+  "matplotlib", "seaborn",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "jupyter"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,30 @@
+# Cleaning thresholds live here, not in code. Revisit after EDA.
+cleaning:
+  floor_area_sqm_min: 20
+  floor_area_sqm_max: 3000
+  price_kes_min: 1000000
+  price_kes_max: 1000000000
+  dedup_price_tolerance: 0.03   # 3% price window for near-duplicate reposts
+  allowed_property_types:
+    - apartment
+    - townhouse
+    - standalone_house
+    - bungalow
+    - maisonette
+    - villa
+    - penthouse
+    - studio
+
+# PLACEHOLDER: set to the real KES per USD rate on the scrape date.
+fx:
+  usd_to_kes_rate: 129.0
+
+# Expansion gate: minimum clean (non-duplicate) sale listings per town.
+# Starting guess; revisit after the listing census.
+scope:
+  min_listings_per_town: 300
+
+scraping:
+  user_agent: "kh-research-bot/0.1 (student project; contact: YOUR_EMAIL_HERE)"
+  delay_seconds: 3.0
+  timeout_seconds: 20
